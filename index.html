@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    
+    <!-- Tailwind CSS 로드: 이 스크립트가 'tailwind' 객체를 정의합니다. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind CSS 커스텀 설정: 이제 'tailwind' 객체를 사용할 수 있습니다. -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'jjeom-green': {
+                            50: '#F0F5EE',   // 아주 밝은 배경
+                            100: '#DCE7DB',  // Q&A/링크 배경
+                            300: '#C1D8BF',  // 경계선/호버
+                            500: '#75A270',  // 스크롤바/액센트 (요청하신 #75A270)
+                            700: '#5F835A',  // 아이콘/헤더 텍스트
+                            900: '#385237',  // 가장 어두운 텍스트
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 귀여운 느낌의 Nunito 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            /* 커스텀 jjeom-green-50 배경 적용 */
+            background-color: #F0F5EE; 
+        }
+        /* 탭 콘텐츠 기본 숨기기 */
+        .tab-content {
+            display: none;
+        }
+        /* active 클래스가 붙은 탭 콘텐츠만 보여주기 */
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Q&A 아코디언 스타일 */
+        details > summary {
+            list-style: none; /* 기본 화살표 제거 */
+            cursor: pointer;
+            padding: 1rem;
+            /* jjeom-green-100 배경 적용 */
+            background-color: #DCE7DB; 
+            border-radius: 8px;
+            font-weight: 600;
+            /* jjeom-green-900 텍스트 적용 */
+            color: #385237; 
+            transition: background-color 0.2s;
+        }
+        details > summary::-webkit-details-marker {
+            display: none; /* Safari에서도 화살표 제거 */
+        }
+        details > summary:hover {
+            /* jjeom-green-300 호버 적용 */
+            background-color: #C1D8BF; 
+        }
+        details[open] > summary {
+            /* jjeom-green-300 오픈 시 적용 */
+            background-color: #C1D8BF; 
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        details > div {
+            padding: 1rem;
+            /* jjeom-green-300 경계선 적용 */
+            border: 1px solid #C1D8BF; 
+            border-top: none;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        /* 제품 가로 스크롤바 숨기기 (선택 사항) */
+        .overflow-x-auto::-webkit-scrollbar {
+            height: 4px;
+        }
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            /* jjeom-green-500 스크롤바 적용 */
+            background-color: #75A270; 
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+    <!-- 1. 실시간 날짜/시간 위젯 -->
+    <div id="time-widget" class="mb-6 w-full max-w-sm flex flex-col items-center justify-center text-gray-700 font-semibold transition-all duration-300">
+        <!-- 시간 (크게) - jjeom-green-500 텍스트 적용 (요청 색상) -->
+        <span id="time-display" class="text-5xl font-bold text-jjeom-green-500">00:00:00</span>
+        <!-- 날짜 (작게) - jjeom-green-700 유지 -->
+        <span id="date-display" class="text-lg text-jjeom-green-700 mt-2">시간을 불러오는 중...</span>
+    </div>
+
+    <!-- 2. 버튼 3개 -->
+    <div class="flex space-x-4 md:space-x-8 mb-8">
+        <!-- 버튼 1: Products -->
+        <button class="tab-btn group" data-target="products">
+            <!-- SVG 그래픽 하트 - jjeom-green-500 변경 (요청 색상) -->
+            <svg class="w-10 h-10 text-jjeom-green-500 transition-all duration-300 group-hover:text-jjeom-green-700 transform group-hover:scale-110" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+            <span class="mt-2 font-bold text-jjeom-green-700 group-hover:text-jjeom-green-600">Products</span>
+        </button>
+        
+        <!-- 버튼 2: Q&A -->
+        <button class="tab-btn group" data-target="qa">
+            <!-- SVG 그래픽 하트 - jjeom-green-500 변경 (요청 색상) -->
+            <svg class="w-10 h-10 text-jjeom-green-500 transition-all duration-300 group-hover:text-jjeom-green-700 transform group-hover:scale-110" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+            <span class="mt-2 font-bold text-jjeom-green-700 group-hover:text-jjeom-green-600">Q&A</span>
+        </button>
+        
+        <!-- 버튼 3: Links -->
+        <button class="tab-btn group" data-target="links">
+            <!-- SVG 그래픽 하트 - jjeom-green-500 변경 (요청 색상) -->
+            <svg class="w-10 h-10 text-jjeom-green-500 transition-all duration-300 group-hover:text-jjeom-green-700 transform group-hover:scale-110" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+            <span class="mt-2 font-bold text-jjeom-green-700 group-hover:text-jjeom-green-600">Links</span>
+        </button>
+    </div>
+
+    <!-- 3. 아이맥 웹사이트 창 -->
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden border-4 border-white">
+        <!-- 창 헤더 (트래픽 라이트) -->
+        <header class="bg-gray-100 py-3 px-4 flex items-center space-x-2 border-b border-gray-200">
+            <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+            <span class="w-3 h-3 bg-yellow-400 rounded-full"></span>
+            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+        </header>
+
+        <!-- 콘텐츠 영역 -->
+        <div id="content-area" class="p-6 md:p-10 min-h-[400px] relative">
+            <!-- 기본 환영 메시지 -->
+            <div id="welcome-message" class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 text-center p-4">
+                <span class="text-5xl mb-4">👆</span>
+                <p class="text-xl font-semibold">위의 하트 버튼을 클릭해 보세요!</p>
+                <p>정보가 이 창에 나타납니다.</p>
+            </div>
+
+            <!-- 탭 콘텐츠 1: Products -->
+            <div id="products" class="tab-content space-y-4">
+                <!-- jjeom-green-500 텍스트 적용 (요청 색상) -->
+                <h2 class="text-3xl font-bold text-jjeom-green-500">Our Products</h2>
+                <p class="text-gray-600">
+                    제가 사용하는 제품 리스트입니다.
+                    제품 카드를 클릭하면 구매 링크로 이동합니다.
+                </p>
+                <!-- 제품 예시 (가로 스크롤 컨테이너) -->
+                <div class="flex space-x-4 overflow-x-auto pt-4 pb-4">
+                    <!-- 제품 1: 아이패드 거치대 -->
+                    <a href="https://smartstore.naver.com/miter/products/11490271831?nl-ts-pid=jcxfolqVN8ossuXRBo0ssssstLC-482937&n_media=27758&n_query=미테르마그네틱독서대&n_rank=1&n_ad_group=grp-a001-02-000000052464371&n_ad=nad-a001-02-000000397643997&n_campaign_type=2&n_mall_id=miter&n_mall_pid=11490271831&n_ad_group_type=2&n_match=3&NaPm=ct%3Dmdb1w2w4%7Cci%3DER3bec772c%2D6510%2D11f0%2D8fc7%2Ddaca1227cb43%7Ctr%3Dpla%7Chk%3D54615018375a5967ba753d9018bc76ffbf84aa22%7Cnacn%3DZvsUBgQCBPnE" target="_blank" class="block w-72 flex-shrink-0 border border-jjeom-green-300 bg-jjeom-green-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow hover:bg-jjeom-green-100">
+                        <h3 class="font-bold text-xl text-jjeom-green-800">미테르 마그네틱 독서대</h3>
+                        <p class="text-sm text-gray-600 mt-1">아이패드 거치대 (자석 부착형)</p>
+                        <span class="text-xs text-jjeom-green-700 mt-3 block">클릭하여 구매 링크로 이동 &rarr;</span>
+                    </a>
+                    <!-- 제품 2: 2단 독서대 -->
+                    <a href="https://smartstore.naver.com/iroomprime/products/7709337692" target="_blank" class="block w-72 flex-shrink-0 border border-jjeom-green-300 bg-jjeom-green-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow hover:bg-jjeom-green-100">
+                        <h3 class="font-bold text-xl text-jjeom-green-800">이룸 프라임 독서대</h3>
+                        <p class="text-sm text-gray-600 mt-1">2단 각도 조절 독서대</p>
+                        <span class="text-xs text-jjeom-green-700 mt-3 block">클릭하여 구매 링크로 이동 &rarr;</span>
+                    </a>
+                    <!-- 제품 3: 스탠드 -->
+                    <a href="https://www.ikea.com/kr/ko/p/forsa-work-lamp-white-70444428/#content" target="_blank" class="block w-72 flex-shrink-0 border border-jjeom-green-300 bg-jjeom-green-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow hover:bg-jjeom-green-100">
+                        <h3 class="font-bold text-xl text-jjeom-green-800">이케아 포르소 독서등 화이트</h3>
+                        <p class="text-sm text-gray-600 mt-1">스탠드 / 독서등</p>
+                        <span class="text-xs text-jjeom-green-700 mt-3 block">클릭하여 구매 링크로 이동 &rarr;</span>
+                    </a>
+                    <!-- 제품 4: 블루투스 키보드 -->
+                    <a href="http://www.10x10.co.kr/shopping/category_prd.asp?itemid=783523&srsltid=AfmBOoq8ZykrsaExsWfMoI3Ises9nTzl9jm1aTd4X6CLgiID8PxRFN5s" target="_blank" class="block w-72 flex-shrink-0 border border-jjeom-green-300 bg-jjeom-green-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow hover:bg-jjeom-green-100">
+                        <h3 class="font-bold text-xl text-jjeom-green-800">이메이션 블루투스 키보드</h3>
+                        <p class="text-sm text-gray-600 mt-1">컴팩트 블루투스 키보드</p>
+                        <span class="text-xs text-jjeom-green-700 mt-3 block">클릭하여 구매 링크로 이동 &rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 탭 콘텐츠 2: Q&A -->
+            <div id="qa" class="tab-content space-y-4">
+                <!-- jjeom-green-500 텍스트 적용 (요청 색상) -->
+                <h2 class="text-3xl font-bold text-jjeom-green-500">Q&A</h2>
+                <p class="text-gray-600">자주 묻는 질문들을 모아봤어요. 질문을 클릭하면 답변이 보입니다.</p>
+                
+                <!-- 아코디언 Q&A (세로 스크롤) -->
+                <div class="space-y-3 pt-4 max-h-80 overflow-y-auto pr-2">
+                    <details>
+                        <summary>Q. 사진 보정 방법 궁금해요!</summary>
+                        <div>
+                            <p>아이폰 갤러리에서 채도와 색조만 조절합니다!</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Q. 아이패드 기종이 뭔가요?</summary>
+                        <div>
+                            <p>아이패드 에어 3 입니다.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Q. 뽀모도로 앱 이름 뭔가요?</summary>
+                        <div>
+                            <p>얼티밋 포커스 입니당</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Q. 꿈이 뭔가요?</summary>
+                        <div>
+                            <p>그래픽 디자이너 희망합니다.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Q. 평소 문제집 뭐 푸시나요?</summary>
+                        <div>
+                            <p>학교 출판사랑 동일한 출판사의 문제집 2~3권 풀어요.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- 탭 콘텐츠 3: Links -->
+            <div id="links" class="tab-content space-y-4">
+                <!-- jjeom-green-500 텍스트 적용 (요청 색상) -->
+                <h2 class="text-3xl font-bold text-jjeom-green-500">My Links</h2>
+                <p class="text-gray-600">제가 운영하는 다른 사이트들이에요. 클릭하면 새 창으로 열립니다.</p>
+                <!-- 링크 목록 (세로 스크롤) -->
+                <ul class="list-none space-y-3 pt-4 max-h-80 overflow-y-auto pr-2">
+                    <li>
+                        <a href="https://spin-spin.com/duiy93_t" target="_blank" class="block bg-jjeom-green-100 text-jjeom-green-900 font-bold p-4 rounded-lg shadow-sm hover:bg-jjeom-green-300 transition-colors">
+                            스핀스핀 리퀘박스
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.postype.com/@jjeom-design" target="_blank" class="block bg-jjeom-green-100 text-jjeom-green-900 font-bold p-4 rounded-lg shadow-sm hover:bg-jjeom-green-300 transition-colors">
+                            포스타입
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com/mm_jmm9" target="_blank" class="block bg-jjeom-green-100 text-jjeom-green-900 font-bold p-4 rounded-lg shadow-sm hover:bg-jjeom-green-300 transition-colors">
+                            트위터 디자인 계정
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/jje0m_/" target="_blank" class="block bg-jjeom-green-100 text-jjeom-green-900 font-bold p-4 rounded-lg shadow-sm hover:bg-jjeom-green-300 transition-colors">
+                            인스타그램
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/channel/UCdJxMuMnp5PWtvebOmotVbw" target="_blank" class="block bg-jjeom-green-100 text-jjeom-green-900 font-bold p-4 rounded-lg shadow-sm hover:bg-jjeom-green-300 transition-colors">
+                            유튜브
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 탭(Tab) 기능 스크립트 ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const welcomeMessage = document.getElementById('welcome-message');
+        
+        // 버튼 스타일링을 위한 Tailwind 클래스
+        const activeBtnClasses = ['opacity-100']; // 활성 버튼 스타일
+        const inactiveBtnClasses = ['opacity-70']; // 비활성 버튼 스타일
+
+        // 모든 탭 버튼에 '비활성' 스타일을 우선 적용
+        tabButtons.forEach(btn => {
+            btn.classList.add(...inactiveBtnClasses);
+            // 버튼을 flex-col로 만들어 아이콘과 텍스트가 세로로 정렬되게 함
+            btn.classList.add('flex', 'flex-col', 'items-center', 'focus:outline-none', 'transition-all', 'duration-300');
+        });
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetId = button.dataset.target;
+                
+                // 1. 환영 메시지 숨기기
+                welcomeMessage.style.display = 'none';
+
+                // 2. 모든 탭 콘텐츠 숨기기
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // 3. 클릭된 탭의 콘텐츠만 보여주기
+                document.getElementById(targetId).classList.add('active');
+                
+                // 4. 모든 버튼 스타일 비활성화
+                tabButtons.forEach(btn => {
+                    btn.classList.remove(...activeBtnClasses);
+                    btn.classList.add(...inactiveBtnClasses);
+                });
+                
+                // 5. 클릭된 버튼만 활성화
+                button.classList.add(...activeBtnClasses);
+                button.classList.remove(...inactiveBtnClasses);
+            });
+        });
+
+        // --- 날짜 및 시간 기능 스크립트 ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const timeWidget = document.getElementById('time-widget');
+            const timeDisplay = document.getElementById('time-display');
+            const dateDisplay = document.getElementById('date-display');
+
+            function updateTime() {
+                // timeWidget이 존재하는지 확인
+                if (timeDisplay && dateDisplay) {
+                    const now = new Date();
+                    
+                    // 시간 포맷 (HH:mm:ss)
+                    const timeOptions = {
+                        timeZone: 'Asia/Seoul',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false
+                    };
+                    
+                    // 날짜 포맷 (YYYY년 MM월 DD일 요일)
+                    const dateOptions = {
+                        timeZone: 'Asia/Seoul',
+                        dateStyle: 'full' // 예: 2025년 11월 20일 목요일
+                    };
+                    
+                    timeDisplay.textContent = now.toLocaleTimeString('ko-KR', timeOptions);
+                    dateDisplay.textContent = now.toLocaleDateString('ko-KR', dateOptions);
+                }
+            }
+
+            // 1. 페이지 로드 시 즉시 실행
+            updateTime();
+            // 2. 1초마다 시간 업데이트
+            setInterval(updateTime, 1000);
+        });
+    </script>
+
+</body>
+</html>
